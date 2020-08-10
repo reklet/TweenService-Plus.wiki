@@ -19,7 +19,7 @@
 
  - debugMode defaults to false, and clientSync defaults to true.
 
-## `tweenObject:Play(array/instance clients, number Range, string rootPart)`
+## `tweenObject:Play(array/instance clients, number Range, string rootPart, BasePart mainObject)`
 
 - If clients are not specified, then the tween will play for all clients (the default setting). If you want to specify clients, either 
   pass in an ARRAY of clients, or pass in one individual client. These should be PLAYER INSTANCES.
@@ -31,7 +31,12 @@
 - rootPart: Only works when a range is specified. Defaults to HumanoidRootPart. If you specify this (has to be a string) 
   then the distance calculations will be from the distance from the tweened object to the specified rootPart. This uses a 
   recursive :FindFirstChild(), so make sure that your rootPart has a unique name so it isn't mistaken for something else in the
-  player. 
+  player.
+ 
+- mainObject: The object to calculate distance from if you are using :Play() with a range. Defaults to the original object you're trying to tween.
+  This is useful if you are trying to tween something that isn't a BasePart, but you still need to calculate distance from something 
+  to tween the object. (Ex. You want to tween a PointLight and use a range of 50 studs, but a PointLight doesn't have a workspace 
+  position. So, you can set the mainObject to a BasePart and then the range would be 50 studs within that part.)
 
 ## `tweenObject:Cancel(array/instance clients)`
 
